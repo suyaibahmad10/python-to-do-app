@@ -9,12 +9,13 @@ pipeline {
     stages {
         stage('Checkout') {
             steps {
-                git clone https://github.com/suyaibahmad10/python-to-do-app.git
+                git clone "https://github.com/suyaibahmad10/python-to-do-app.git"
             }
         }
 
         stage('Build') {
             steps {
+                sh 'cd python-to-do-app'
                 sh 'echo Building...'
                 sh 'docker build -t {env.IMAGE_NAME}:{env.IMAGE_TAG} .'
                 sh 'docker tag {env.IMAGE_NAME}:{env.IMAGE_TAG} {env.IMAGE_NAME}:latest'
