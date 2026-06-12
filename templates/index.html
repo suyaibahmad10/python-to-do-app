@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python Flask To-Do App</title>
+    <!-- Simple styling using Minimalistic CSS framework Minimal CSS -->
+    <link rel="stylesheet" href="https://jsdelivr.net">
+    <style>
+        body { max-width: 600px; margin: 40px auto; padding: 0 20px; font-family: sans-serif; }
+        .todo-item { display: flex; justify-content: space-between; padding: 10px; border-bottom: 1px solid #eee; }
+        .completed { text-decoration: line-through; color: #888; }
+        .delete-btn { color: red; text-decoration: none; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <h1>📝 My To-Do List</h1>
+
+    <!-- Form to add new items -->
+    <form action="/add" method="POST">
+        <input type="text" name="todo_item" placeholder="Enter a new task..." required style="width: 70%; padding: 8px;">
+        <button type="submit" style="padding: 8px 15px;">Add Task</button>
+    </form>
+
+    <br>
+
+    <!-- Loop through tasks from Flask backend -->
+    <div>
+        {% for todo in todos %}
+            <div class="todo-item">
+                <span class="{% if todo.done %}completed{% endif %}">
+                    {{ todo.task }}
+                </span>
+                <a href="/delete/{{ todo.id }}" class="delete-btn">❌</a>
+            </div>
+        {% else %}
+            <p>No tasks remaining! 🎉</p>
+        {% endfor %}
+    </div>
+
+</body>
+</html>
