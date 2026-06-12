@@ -1,5 +1,11 @@
 pipeline {
     agent any
+
+    // Add this tools block to manage the Docker installation path automatically
+    tools {
+        dockerTool 'latest' 
+    }
+    
     environment {
         // Corrected: Added REGISTRY_USER variable for the push stage
         REGISTRY_USER = 'suyaibahmad10' 
